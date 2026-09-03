@@ -108,19 +108,15 @@ My-Portfolio/
 │
 ├── index.html
 │
-├── css/
-│   └── styles.css
-│
-├── js/
-│   └── script.js
-│
-├── images/
-│   └── ...
-│
 └── README.md
 ```
 
----
+### 📄 File Overview
+
+| File         | Description                                                                           |
+| ------------ | ------------------------------------------------------------------------------------- |
+| `index.html` | Contains the complete structure, content, styling, and functionality of the portfolio |
+| `README.md`  | Documentation and information about the project                                       |
 
 ## ⚡ Run Locally
 
