@@ -3,374 +3,610 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Piyush Gupta | Portfolio</title>
-  <style>
-    /* ── Reset & Base ── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    :root {
-      --bg:        #0f1117;
-      --surface:   #1a1d27;
-      --border:    #2a2d3e;
-      --accent:    #6c63ff;
-      --accent2:   #00d4aa;
-      --text:      #e2e8f0;
-      --muted:     #8892a4;
-      --radius:    12px;
-    }
+  <!-- Primary Meta -->
+  <title>Piyush Gupta | B.Tech CSE Student &amp; Aspiring Software Engineer</title>
+  <meta name="description" content="Piyush Gupta — B.Tech CSE student at ABES Engineering College. Aspiring software engineer with hands-on experience in software development, cloud (AWS), AI/ML, DSA and real-world projects." />
+  <meta name="author" content="Piyush Gupta" />
 
-    html { scroll-behavior: smooth; }
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Piyush Gupta | B.Tech CSE Student &amp; Aspiring Software Engineer" />
+  <meta property="og:description" content="Aspiring software engineer building practical projects in software development, cloud computing and AI/ML. B.Tech CSE student at ABES Engineering College." />
+  <meta property="og:url" content="https://piyush0804-hub.github.io/" />
 
-    body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { color: var(--accent2); }
-
-    /* ── Nav ── */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 2rem;
-      background: rgba(15, 17, 23, 0.85);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      font-weight: 700;
-      font-size: 1.25rem;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a { color: var(--muted); font-size: 0.9rem; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--text); }
-
-    /* ── Sections ── */
-    section { padding: 5rem 2rem; max-width: 900px; margin: 0 auto; }
-
-    /* ── Hero ── */
-    #hero {
-      min-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 2rem;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      color: var(--accent2);
-      font-size: 0.9rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-
-    #hero h1 {
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 1rem;
-    }
-
-    #hero h1 span {
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    #hero p {
-      font-size: 1.15rem;
-      color: var(--muted);
-      max-width: 560px;
-      margin-bottom: 2rem;
-    }
-
-    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
-
-    .btn {
-      padding: 0.7rem 1.6rem;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.15s;
-      border: none;
-      display: inline-block;
-    }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(108,99,255,0.35); }
-
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-outline  { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* ── Section headings ── */
-    .section-title {
-      font-size: 1.75rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-    .section-title span { color: var(--accent); }
-    .section-sub { color: var(--muted); margin-bottom: 2.5rem; }
-
-    /* ── About ── */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-      align-items: center;
-    }
-    .about-text p { color: var(--muted); margin-bottom: 1rem; }
-    .skills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-    .skill-tag {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.3rem 0.75rem;
-      font-size: 0.82rem;
-      color: var(--accent2);
-    }
-
-    /* ── Projects ── */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
-
-    .project-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
-    .project-card h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
-    .project-card p { color: var(--muted); font-size: 0.875rem; margin-bottom: 1rem; }
-    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .project-tag {
-      background: rgba(108,99,255,0.12);
-      color: var(--accent);
-      border-radius: 4px;
-      padding: 0.2rem 0.55rem;
-      font-size: 0.75rem;
-    }
-    .project-links { margin-top: 1rem; display: flex; gap: 1rem; font-size: 0.85rem; }
-
-    /* ── Contact ── */
-    .contact-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2.5rem;
-      text-align: center;
-    }
-    .contact-card p { color: var(--muted); margin-bottom: 2rem; max-width: 480px; margin-left: auto; margin-right: auto; }
-    .social-links { display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; margin-top: 1.5rem; }
-    .social-link {
-      display: flex; align-items: center; gap: 0.4rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.55rem 1.1rem;
-      font-size: 0.875rem;
-      color: var(--muted);
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .social-link:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* ── Footer ── */
-    footer {
-      text-align: center;
-      padding: 2rem;
-      color: var(--muted);
-      font-size: 0.85rem;
-      border-top: 1px solid var(--border);
-    }
-
-    /* ── Responsive ── */
-    @media (max-width: 640px) {
-      nav { padding: 1rem; }
-      .nav-links { gap: 1rem; }
-      .about-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Navigation -->
-  <nav>
-    <span class="nav-logo">&lt;PiyushGupta /&gt;</span>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" role="progressbar" aria-label="Page scroll progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
 
-  <!-- Hero -->
-  <section id="hero">
-    <span class="hero-tag">👋 Welcome to my portfolio</span>
-    <h1>Hi, I'm <span>Piyush Gupta</span><br/>Full-Stack Developer</h1>
-    <p>
-      I build clean, performant web applications with modern tools.
-      Passionate about great UX, scalable systems, and open source.
-    </p>
-    <div class="btn-group">
-      <a href="#projects" class="btn btn-primary">View My Work</a>
-      <a href="#contact" class="btn btn-outline">Get In Touch</a>
-    </div>
-  </section>
+  <!-- ── Navigation ── -->
+  <header>
+    <nav class="navbar" id="navbar" aria-label="Primary navigation">
+      <a href="#home" class="nav-logo" aria-label="Piyush Gupta — Home">&lt;PiyushGupta /&gt;</a>
 
-  <!-- About -->
-  <section id="about">
-    <h2 class="section-title">About <span>Me</span></h2>
-    <p class="section-sub">A little background on who I am and what I work with.</p>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>
-          I'm a full-stack developer with a passion for crafting elegant solutions
-          to complex problems. I love turning ideas into reality through clean,
-          maintainable code.
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="#home" class="nav-link" data-section="home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#dsa" class="nav-link" data-section="dsa">DSA</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#achievements" class="nav-link" data-section="achievements">Achievements</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ── 1. Hero ── -->
+    <section id="home" class="section hero-section" aria-label="Introduction">
+      <div class="container">
+        <p class="hero-focus" aria-label="Focus areas">FOCUS: SOFTWARE DEVELOPMENT &bull; CLOUD &bull; AI/ML</p>
+        <h1 class="hero-heading">Hi, I'm <span class="accent-text">Piyush Gupta</span></h1>
+        <p class="hero-role">B.Tech CSE Student &nbsp;|&nbsp; Cloud &amp; AI/ML Enthusiast</p>
+        <p class="hero-intro">
+          Building practical projects while strengthening my skills in software development,
+          cloud computing and problem solving.
         </p>
-        <p>
-          When I'm not coding, you'll find me exploring new technologies,
-          contributing to open source, or levelling up my problem-solving skills.
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+        </div>
+        <p class="hero-open">
+          <span class="status-dot" aria-hidden="true"></span>
+          Open to internships, collaborations &amp; hackathons
         </p>
-        <a href="#contact" class="btn btn-outline" style="margin-top:0.5rem">
-          Download Resume
-        </a>
-      </div>
-      <div>
-        <p style="margin-bottom:1rem; color:var(--muted); font-size:0.875rem; text-transform:uppercase; letter-spacing:0.05em;">Tech Stack</p>
-        <div class="skills">
-          <span class="skill-tag">HTML / CSS</span>
-          <span class="skill-tag">JavaScript</span>
-          <span class="skill-tag">TypeScript</span>
-          <span class="skill-tag">React</span>
-          <span class="skill-tag">Node.js</span>
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">SQL</span>
-          <span class="skill-tag">AWS</span>
-          <span class="skill-tag">Docker</span>
-          <span class="skill-tag">Git</span>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Projects -->
-  <section id="projects">
-    <h2 class="section-title">My <span>Projects</span></h2>
-    <p class="section-sub">A selection of things I've built.</p>
-    <div class="projects-grid">
-
-      <div class="project-card">
-        <div class="project-icon">🛒</div>
-        <h3>E-Commerce Platform</h3>
-        <p>A full-stack shopping app with auth, cart, payments, and an admin dashboard.</p>
-        <div class="project-tags">
-          <span class="project-tag">React</span>
-          <span class="project-tag">Node.js</span>
-          <span class="project-tag">PostgreSQL</span>
-        </div>
-        <div class="project-links">
-          <a href="#">Live →</a>
-          <a href="#">GitHub →</a>
+        <!-- Highlight Strip -->
+        <div class="highlight-strip" role="list" aria-label="Quick stats">
+          <div class="highlight-item" role="listitem">
+            <span class="highlight-num">71</span>
+            <span class="highlight-label">LeetCode Problems</span>
+          </div>
+          <div class="highlight-divider" aria-hidden="true"></div>
+          <div class="highlight-item" role="listitem">
+            <span class="highlight-num">3</span>
+            <span class="highlight-label">Projects</span>
+          </div>
+          <div class="highlight-divider" aria-hidden="true"></div>
+          <div class="highlight-item" role="listitem">
+            <span class="highlight-num">AWS</span>
+            <span class="highlight-label">Hands-on</span>
+          </div>
+          <div class="highlight-divider" aria-hidden="true"></div>
+          <div class="highlight-item" role="listitem">
+            <span class="highlight-num">2029</span>
+            <span class="highlight-label">Graduation</span>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="project-card">
-        <div class="project-icon">📊</div>
-        <h3>Analytics Dashboard</h3>
-        <p>Real-time data visualisation dashboard with customisable charts and filters.</p>
-        <div class="project-tags">
-          <span class="project-tag">TypeScript</span>
-          <span class="project-tag">D3.js</span>
-          <span class="project-tag">AWS</span>
+    <!-- ── 2. About ── -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="about-heading">About <span class="accent-text">Me</span></h2>
+          <p class="section-sub">Background and education.</p>
         </div>
-        <div class="project-links">
-          <a href="#">Live →</a>
-          <a href="#">GitHub →</a>
+
+        <div class="about-grid">
+          <div class="about-summary">
+            <h3 class="about-sub-heading">Professional Summary</h3>
+            <p class="about-text">
+              I'm a B.Tech CSE student who enjoys turning ideas into practical software projects.
+              I'm currently strengthening my skills in software development, cloud computing, DSA
+              and AI/ML while learning through hands-on projects, hackathons and continuous
+              experimentation.
+            </p>
+            <p class="about-text">
+              My focus is on building clean, functional software that solves real problems.
+              I believe in learning by doing — every project teaches something new.
+            </p>
+          </div>
+
+          <div class="about-education">
+            <h3 class="about-sub-heading">Education</h3>
+            <div class="education-card">
+              <div class="edu-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+              </div>
+              <div class="edu-details">
+                <p class="edu-degree">B.Tech — Computer Science &amp; Engineering</p>
+                <p class="edu-college">ABES Engineering College</p>
+                <div class="edu-meta">
+                  <span class="edu-badge">Expected 2029</span>
+                  <span class="edu-badge">YGPA: 8.79</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="project-card">
-        <div class="project-icon">🤖</div>
-        <h3>AI Chat Assistant</h3>
-        <p>A conversational AI app with streaming responses, history, and markdown rendering.</p>
-        <div class="project-tags">
-          <span class="project-tag">Python</span>
-          <span class="project-tag">FastAPI</span>
-          <span class="project-tag">OpenAI</span>
+    <!-- ── 3. Skills ── -->
+    <section id="skills" class="section" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="skills-heading">Technical <span class="accent-text">Skills</span></h2>
+          <p class="section-sub">Technologies I work with and am currently exploring.</p>
         </div>
-        <div class="project-links">
-          <a href="#">Live →</a>
-          <a href="#">GitHub →</a>
+
+        <div class="skills-grid">
+
+          <div class="skill-category">
+            <h3 class="skill-cat-title">
+              <span class="skill-cat-icon" aria-hidden="true">⬡</span>
+              DSA &amp; Problem Solving
+            </h3>
+            <div class="skill-badges">
+              <span class="skill-badge">C++</span>
+              <span class="skill-badge">Data Structures</span>
+              <span class="skill-badge">Algorithms</span>
+              <span class="skill-badge">LeetCode</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3 class="skill-cat-title">
+              <span class="skill-cat-icon" aria-hidden="true">⬡</span>
+              Cloud / AWS
+            </h3>
+            <div class="skill-badges">
+              <span class="skill-badge">AWS Amplify</span>
+              <span class="skill-badge">Amazon S3</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3 class="skill-cat-title">
+              <span class="skill-cat-icon" aria-hidden="true">⬡</span>
+              Web / Software Development
+            </h3>
+            <div class="skill-badges">
+              <span class="skill-badge">HTML</span>
+              <span class="skill-badge">CSS</span>
+              <span class="skill-badge">JavaScript</span>
+              <span class="skill-badge">Git</span>
+              <span class="skill-badge">GitHub</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3 class="skill-cat-title">
+              <span class="skill-cat-icon" aria-hidden="true">⬡</span>
+              Hackathons / Tech Activities
+            </h3>
+            <div class="skill-badges">
+              <span class="skill-badge">Hackathons</span>
+              <span class="skill-badge">E-CELL</span>
+              <span class="skill-badge">Open Source</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Currently Exploring -->
+        <div class="exploring-block">
+          <h3 class="exploring-title">
+            <span class="exploring-icon" aria-hidden="true">↗</span>
+            Currently Exploring
+          </h3>
+          <div class="skill-badges">
+            <span class="skill-badge skill-badge--exploring">React</span>
+            <span class="skill-badge skill-badge--exploring">Node.js</span>
+            <span class="skill-badge skill-badge--exploring">Python</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── 4. DSA ── -->
+    <section id="dsa" class="section" aria-labelledby="dsa-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="dsa-heading">DSA &amp; <span class="accent-text">Problem Solving</span></h2>
+          <p class="section-sub">Consistent practice on LeetCode.</p>
+        </div>
+
+        <div class="dsa-card">
+          <div class="dsa-total">
+            <span class="dsa-total-num">71</span>
+            <span class="dsa-total-label">Problems Solved</span>
+          </div>
+
+          <div class="dsa-divider" aria-hidden="true"></div>
+
+          <div class="dsa-breakdown" role="list" aria-label="Problem difficulty breakdown">
+            <div class="dsa-diff" role="listitem">
+              <span class="dsa-diff-num dsa-easy">56</span>
+              <span class="dsa-diff-label">Easy</span>
+            </div>
+            <div class="dsa-diff" role="listitem">
+              <span class="dsa-diff-num dsa-medium">12</span>
+              <span class="dsa-diff-label">Medium</span>
+            </div>
+            <div class="dsa-diff" role="listitem">
+              <span class="dsa-diff-num dsa-hard">3</span>
+              <span class="dsa-diff-label">Hard</span>
+            </div>
+          </div>
+
+          <div class="dsa-cta">
+            <a href="https://leetcode.com/u/syncwithpiyush/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              View LeetCode Profile
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── 5. Projects ── -->
+    <section id="projects" class="section" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="projects-heading">My <span class="accent-text">Projects</span></h2>
+          <p class="section-sub">Things I've built.</p>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- DukaanSetu -->
+          <article class="project-card" id="proj-dukaan" aria-expanded="false">
+            <div class="project-card-header">
+              <div class="project-meta">
+                <div class="project-title-row">
+                  <h3 class="project-name">DukaanSetu</h3>
+                  <span class="live-badge" aria-label="Live deployment">Live</span>
+                </div>
+                <p class="project-short">
+                  A feature-rich e-commerce storefront with product browsing, wishlist and bag functionality.
+                </p>
+                <div class="project-tags">
+                  <span class="project-tag">React</span>
+                  <span class="project-tag">TypeScript</span>
+                  <span class="project-tag">Vite</span>
+                  <span class="project-tag">Tailwind CSS</span>
+                  <span class="project-tag">Vercel</span>
+                </div>
+              </div>
+              <button class="expand-btn" aria-label="Expand DukaanSetu project details" aria-expanded="false" aria-controls="dukaan-details">
+                <svg class="expand-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="project-details" id="dukaan-details" hidden>
+              <div class="detail-section">
+                <h4 class="detail-heading">Overview</h4>
+                <p class="detail-text">
+                  DukaanSetu is a Myntra-inspired e-commerce storefront built with React and TypeScript.
+                  It allows users to browse products across categories like Men, Women, Kids, Home &amp;
+                  Living and Beauty, add items to a wishlist or bag, and view product details.
+                </p>
+              </div>
+              <div class="detail-section">
+                <h4 class="detail-heading">Technologies</h4>
+                <p class="detail-text">React 18, TypeScript, Vite, Tailwind CSS, deployed on Vercel.</p>
+              </div>
+              <div class="detail-section">
+                <h4 class="detail-heading">Key Features</h4>
+                <p class="detail-text">
+                  Multi-category product browsing, product cards with pricing and ratings,
+                  wishlist management, shopping bag, and a fully responsive layout.
+                </p>
+              </div>
+              <div class="detail-section">
+                <h4 class="detail-heading">What I Learned</h4>
+                <p class="detail-text">
+                  Building this project deepened my understanding of React component architecture,
+                  TypeScript interfaces for type-safe state management, and deploying a Vite-based
+                  React app to Vercel.
+                </p>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/Piyush0804-hub/DukaanSetu" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                  GitHub
+                </a>
+                <a href="https://dukaan-setu-liart.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  Live Demo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PersonaProbe-AI -->
+          <article class="project-card" id="proj-persona" aria-expanded="false">
+            <div class="project-card-header">
+              <div class="project-meta">
+                <div class="project-title-row">
+                  <h3 class="project-name">PersonaProbe-AI</h3>
+                  <span class="live-badge" aria-label="Live deployment">Live</span>
+                </div>
+                <p class="project-short">
+                  An adaptive multi-turn technical interviewer engine powered by Google Gemini.
+                </p>
+                <div class="project-tags">
+                  <span class="project-tag">Python</span>
+                  <span class="project-tag">FastAPI</span>
+                  <span class="project-tag">React</span>
+                  <span class="project-tag">Google Gemini</span>
+                  <span class="project-tag">Vercel</span>
+                </div>
+              </div>
+              <button class="expand-btn" aria-label="Expand PersonaProbe-AI project details" aria-expanded="false" aria-controls="persona-details">
+                <svg class="expand-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="project-details" id="persona-details" hidden>
+              <div class="detail-section">
+                <h4 class="detail-heading">Overview</h4>
+                <p class="detail-text">
+                  PersonaProbe-AI is an autonomous technical interviewer that evaluates candidates
+                  using their performance data. It adapts question difficulty based on the candidate
+                  profile and conducts a structured multi-turn interview, delivering a detailed
+                  feedback report on completion.
+                </p>
+              </div>
+              <div class="detail-section">
+                <h4 class="detail-heading">Technologies</h4>
+                <p class="detail-text">
+                  Python 3.10+, FastAPI, Pydantic v2, Google Gemini API — backend.
+                  React 18, Vite, Tailwind CSS — frontend. Deployed on Vercel serverless functions.
+                </p>
+              </div>
+              <div class="detail-section">
+                <h4 class="detail-heading">Key Features</h4>
+                <p class="detail-text">
+                  Candidate intelligence analyzer that profiles risk levels from performance signals,
+                  a session-based state machine managing multi-turn conversations, and structured
+                  JSON feedback reports with strengths, gaps, and next steps.
+                </p>
+              </div>
+              <div class="detail-section">
+                <h4 class="detail-heading">What I Learned</h4>
+                <p class="detail-text">
+                  Designing a stateful interview engine over a stateless HTTP API, integrating
+                  the Gemini API for dynamic question generation, and deploying a Python FastAPI
+                  backend as Vercel serverless functions.
+                </p>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/Piyush0804-hub/PersonaProbe-AI" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                  GitHub
+                </a>
+                <a href="https://persona-probe-ai.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  Live Demo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Myntra-Clone -->
+          <article class="project-card" id="proj-myntra" aria-expanded="false">
+            <div class="project-card-header">
+              <div class="project-meta">
+                <div class="project-title-row">
+                  <h3 class="project-name">Myntra Clone</h3>
+                  <span class="live-badge" aria-label="Live deployment">Live</span>
+                </div>
+                <p class="project-short">
+                  A pixel-faithful clone of the Myntra homepage built with pure HTML and CSS.
+                </p>
+                <div class="project-tags">
+                  <span class="project-tag">HTML</span>
+                  <span class="project-tag">CSS</span>
+                  <span class="project-tag">GitHub Pages</span>
+                </div>
+              </div>
+              <button class="expand-btn" aria-label="Expand Myntra Clone project details" aria-expanded="false" aria-controls="myntra-details">
+                <svg class="expand-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="project-details" id="myntra-details" hidden>
+              <div class="detail-section">
+                <h4 class="detail-heading">Overview</h4>
+                <p class="detail-text">
+                  A static replica of the Myntra e-commerce homepage, recreating the navigation
+                  bar with dropdown menus, promotional banners, product grid with pricing
+                  and ratings, trending categories and the full footer — all with pure HTML and CSS.
+                </p>
+              </div>
+              <div class="detail-section">
+                <h4 class="detail-heading">Technologies</h4>
+                <p class="detail-text">
+                  HTML5, CSS3 (Flexbox &amp; Grid). Hosted on GitHub Pages.
+                </p>
+              </div>
+              <div class="detail-section">
+                <h4 class="detail-heading">Key Features</h4>
+                <p class="detail-text">
+                  Multi-level dropdown navigation, responsive product grid, banner sections,
+                  category browsing tiles and a structured footer — built without any JavaScript framework.
+                </p>
+              </div>
+              <div class="detail-section">
+                <h4 class="detail-heading">What I Learned</h4>
+                <p class="detail-text">
+                  Practiced CSS layout techniques (Flexbox and Grid), UI replication from a
+                  real-world product, and hosting a static site on GitHub Pages.
+                </p>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/Piyush0804-hub/Myntra-Clone" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                  GitHub
+                </a>
+                <a href="https://piyush0804-hub.github.io/Myntra-Clone/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  Live Demo
+                </a>
+              </div>
+            </div>
+          </article>
+
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- ── 6. Achievements ── -->
+    <section id="achievements" class="section" aria-labelledby="achievements-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="achievements-heading">Achieve<span class="accent-text">ments</span></h2>
+          <p class="section-sub">Milestones and experiences so far.</p>
+        </div>
 
-  <!-- Contact -->
-  <section id="contact">
-    <h2 class="section-title">Get In <span>Touch</span></h2>
-    <p class="section-sub">Open to new opportunities and collaborations.</p>
-    <div class="contact-card">
-      <p>
-        Whether you have a project in mind, want to collaborate, or just want to
-        say hi — my inbox is always open!
+        <ol class="timeline" aria-label="Achievements timeline">
+
+          <li class="timeline-item">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <h3 class="timeline-title">LeetCode Milestone</h3>
+              <p class="timeline-desc">
+                Solved <strong>71 problems</strong> on LeetCode — 56 Easy, 12 Medium, 3 Hard.
+                Building consistent problem-solving habits with a focus on DSA fundamentals.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <h3 class="timeline-title">Adobe University Hackathon</h3>
+              <p class="timeline-desc">
+                Participated in the Adobe University Hackathon and advanced through Round 2,
+                demonstrating the ability to work under pressure and deliver within tight timelines.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <h3 class="timeline-title">Hackathon Participation</h3>
+              <p class="timeline-desc">
+                Actively participating in hackathons and technical events to collaborate,
+                build fast and expand practical engineering experience.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <h3 class="timeline-title">E-CELL Volunteering</h3>
+              <p class="timeline-desc">
+                Volunteered and contributed through E-CELL activities, engaging with the
+                entrepreneurship and tech community on campus.
+              </p>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <!-- ── 7. Contact ── -->
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="contact-heading">Get In <span class="accent-text">Touch</span></h2>
+          <p class="section-sub">Open to internships, collaborations, hackathons and interesting software projects.</p>
+        </div>
+
+        <div class="contact-card">
+          <p class="contact-headline">Let's build something meaningful.</p>
+
+          <div class="contact-links" role="list" aria-label="Contact links">
+            <a href="mailto:guptapiyush1300@gmail.com" class="contact-link" role="listitem" aria-label="Send email to Piyush Gupta">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+              </span>
+              <span class="contact-link-text">
+                <span class="contact-link-label">Email</span>
+                <span class="contact-link-value">guptapiyush1300@gmail.com</span>
+              </span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/piyushhh-gupta" target="_blank" rel="noopener noreferrer" class="contact-link" role="listitem" aria-label="Visit Piyush Gupta on LinkedIn (opens in new tab)">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </span>
+              <span class="contact-link-text">
+                <span class="contact-link-label">LinkedIn</span>
+                <span class="contact-link-value">piyushhh-gupta</span>
+              </span>
+            </a>
+
+            <a href="https://github.com/Piyush0804-hub" target="_blank" rel="noopener noreferrer" class="contact-link" role="listitem" aria-label="Visit Piyush Gupta on GitHub (opens in new tab)">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </span>
+              <span class="contact-link-text">
+                <span class="contact-link-label">GitHub</span>
+                <span class="contact-link-value">Piyush0804-hub</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-copy">
+        &copy; 2026 Piyush Gupta &middot; Built with HTML, CSS &amp; JavaScript
       </p>
-      <a href="mailto:guptapiyush1300@gmail.com" class="btn btn-primary">
-        ✉️ &nbsp;Send Me an Email
-      </a>
-      <div class="social-links">
-        <a href="https://github.com/Piyush0804-hub" target="_blank" class="social-link">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/>
-          </svg>
+      <div class="footer-links" aria-label="Footer social links">
+        <a href="https://github.com/Piyush0804-hub" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
           GitHub
         </a>
-        <a href="https://www.linkedin.com/in/piyushhh-gupta" target="_blank" class="social-link">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-          </svg>
+        <a href="https://www.linkedin.com/in/piyushhh-gupta" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
           LinkedIn
-        </a>
-        <a href="https://twitter.com/" target="_blank" class="social-link">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-          </svg>
-          Twitter / X
         </a>
       </div>
     </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <p>Designed &amp; built by <strong>Piyush Gupta</strong> &mdash; &copy; 2026</p>
   </footer>
 
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <script src="script.js"></script>
 </body>
 </html>
